@@ -13,25 +13,21 @@ var map_paths = {
 	"RU": "res://Assets/Sprites/Mapas/RU.jpg"
 }
 
-func _ready() -> void:
-	print("rodano")
-	print("Inicial: ", map_patio.position)
-	
-	OpenMaps()
-	await get_tree().create_timer(1.0).timeout
-	print("Depois de abrir: ", map_patio.position)
-	
-	CloseMaps()
-	await get_tree().create_timer(1.0).timeout
-	print("Depois de fechar: ", map_patio.position)
+var map_mode: bool = false	
 
+func _ready() -> void:
+	OpenMaps()
 	
 func OpenMaps():
 	var maps := [map_patio, map_pp, map_ru]
 	var target_size = Vector2(115, 80)
 	var tween = create_tween()
-
+	
+	map_mode = true
+	SetButtonsEnabled(false)
+	
 	tween.tween_property(btn_random, "position:y", -20, .25)	
+	
 	for i in range(maps.size()):
 		var map = maps[i]
 		var target_pos = map.position - (target_size - map.size) / 2.0
@@ -41,8 +37,11 @@ func OpenMaps():
 		
 		tween.tween_property(map, "size", target_size, 0.25)
 		tween.parallel().tween_property(map, "position", target_pos, 0.25)
-
-
+		
+	await tween.finished
+	SetButtonsEnabled(true)
+	btn_random.grab_focus()
+		
 func CloseMaps():
 	var maps := [map_patio, map_pp, map_ru]
 	var target_size = Vector2(69, 69)
@@ -59,3 +58,28 @@ func CloseMaps():
 		tween.parallel().tween_property(map, "position", target_pos, 0.25)
 
 	tween.tween_property(btn_random, "position:y", 1, .25)
+
+func _on_map_pressed(path: String):
+	if not map_mode:
+		return
+		
+	map_mode = false
+	SetButtonsEnabled(false)
+	get_viewport().gui_release_focus()
+	Global.selected_map = path
+	
+	await CloseMaps()
+	map_selected.emit(path)
+	
+func SetButtonsEnabled(enabled: bool):
+	var buttons: Array[BaseButton] = [
+		map_patio.get_node("Button"),
+		map_pp.get_node("Button"),
+		map_ru.get_node("Button"),
+		btn_random
+	]
+	
+	for btn in buttons:
+		btn.disabled = not enabled
+		btn.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
+		btn.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE

@@ -47,6 +47,7 @@ func _ready() -> void:
 	Global.points_p1 = 0
 	Global.points_p2 = 0
 	$MapSelection/RandomButton.grab_focus()
+	$Personagem1.visible = false
 
 func _process(_delta: float) -> void:
 	
