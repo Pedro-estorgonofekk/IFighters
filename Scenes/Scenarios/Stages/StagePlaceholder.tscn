@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgbhhlfqmotfp"]
 
 [ext_resource type="Texture2D" uid="uid://b37oabfy5lrx1" path="res://Assets/Sprites/Mapas/Patio.png" id="1_2exak"]
+[ext_resource type="Script" uid="uid://brhbsdxavc8cd" path="res://Scripts/Utils/stage_picker.gd" id="1_jhxel"]
 [ext_resource type="Script" uid="uid://pkxs7c2efs16" path="res://Scenes/Scenarios/Stages/CameraShake.gd" id="2_2exak"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbvaf"]
@@ -10,6 +11,7 @@ size = Vector2(960, 20)
 size = Vector2(20, 540)
 
 [node name="Stage" type="Node2D" unique_id=716982872]
+script = ExtResource("1_jhxel")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=503197157]
 scale = Vector2(0.664, 0.664)

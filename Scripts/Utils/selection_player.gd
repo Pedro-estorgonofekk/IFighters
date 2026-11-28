@@ -39,6 +39,9 @@ var personagens = {
 }
 
 @onready var personagem_position = [$Personagem1.position.x, $Personagem2.position.x]
+@onready var btn_random = $MapSelection/RandomButton
+
+var character_selection: bool = false
 
 func _ready() -> void:
 	Global.Player1 = null
@@ -46,9 +49,13 @@ func _ready() -> void:
 	
 	Global.points_p1 = 0
 	Global.points_p2 = 0
-	$MapSelection/RandomButton.grab_focus()
+	
+	btn_random.grab_focus()
 	$Personagem1.visible = false
-
+	
+	$MapSelection.map_selected.connect(_on_map_selected)
+	SetCharactersEnabled(false)
+	
 func _process(_delta: float) -> void:
 	
 	if Global.Player2:
@@ -75,10 +82,6 @@ func _process(_delta: float) -> void:
 			$Nome2.text = ""
 			$RandomButton.grab_focus()
 
-
-	
-
-
 func SelectCharacter(character: String) -> void:
 	var personagem = personagens[character]
 	UpdatePreview(personagem["Sprite"], personagem["Nome"])
@@ -87,7 +90,6 @@ func SelectCharacter(character: String) -> void:
 		Global.Player1 = personagem["Cena"]
 	else:
 		Global.Player2 = personagem["Cena"]
-
 
 func UpdatePreview(sprite: Texture2D, nome: String) -> void:
 	if !Global.Player1:
@@ -103,6 +105,8 @@ func UpdatePreview(sprite: Texture2D, nome: String) -> void:
 		$Personagem2.scale = Vector2(1, 1)
 
 func SelectRandomCharacter(obj: TextureRect) -> void:
+	if !character_selection:
+		return
 	var valid_keys = personagens.keys().filter(func(k): return k != "Random")
 	var sorteado = personagens[valid_keys.pick_random()]
 	
@@ -135,6 +139,13 @@ func Slide(obj, plr: int, dir := 1) -> void:
 func UpdateFocus(character: String) -> void:
 	var personagem = personagens[character]
 	UpdatePreview(personagem["Sprite"], personagem["Nome"])
+
+func SetCharactersEnabled(enabled: bool) -> void:
+	for btn in $CharacterSelection.get_children():
+		if btn is Control:
+			btn.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
+			btn.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE	
+		
 
 func _on_agro_button_pressed() -> void:
 	SelectCharacter("Agro")
@@ -185,3 +196,15 @@ func _on_random_button_focus_entered() -> void:
 		$Personagem2.texture = personagens["Random"]["Sprite_P2"]
 		$Personagem2.scale = Vector2(0.9, 0.9)
 		$Nome2.text = personagens["Random"]["Nome"]
+		
+func _on_map_selected(_path):
+	print(_path)
+	
+	btn_random.grab_focus()
+	$Personagem1.visible = true
+	character_selection = true
+	SetCharactersEnabled(true)
+	
+	var tween = create_tween().set_parallel(true)
+	for btn in $CharacterSelection.get_children():
+		tween.tween_property(btn, "modulate:a", 1, 0.3)

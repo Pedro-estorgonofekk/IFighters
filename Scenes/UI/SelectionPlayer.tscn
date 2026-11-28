@@ -78,7 +78,6 @@ texture = ExtResource("5_wi4oh")
 expand_mode = 3
 
 [node name="Personagem1" type="TextureRect" parent="." unique_id=657572400]
-visible = false
 layout_mode = 0
 offset_left = -120.0
 offset_top = 11.0
@@ -87,7 +86,6 @@ offset_bottom = 516.0
 expand_mode = 1
 
 [node name="Personagem2" type="TextureRect" parent="." unique_id=1007931092]
-visible = false
 layout_mode = 0
 offset_left = 570.0
 offset_top = 11.0
@@ -142,7 +140,7 @@ script = ExtResource("9_6d0h3")
 layout_mode = 0
 offset_left = 92.0
 offset_top = 90.21001
-offset_right = 161.00012
+offset_right = 161.00009
 offset_bottom = 159.21022
 texture = ExtResource("11_q8s6r")
 region_rect = Rect2(3, 3, 58, 57)
@@ -228,24 +226,7 @@ texture_normal = ExtResource("14_7h5xr")
 ignore_texture_size = true
 stretch_mode = 6
 
-[node name="Button2" type="TextureButton" parent="MapSelection/BTNRU" unique_id=1573863273]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 2.8749695
-offset_top = 2.3799438
-offset_right = -3.1249084
-offset_bottom = -1.6199951
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("14_7h5xr")
-ignore_texture_size = true
-stretch_mode = 6
-
 [node name="CharacterSelection" type="Control" parent="." unique_id=1184891398]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -258,8 +239,6 @@ offset_top = 122.00003
 offset_right = 943.0
 offset_bottom = 622.00006
 scale = Vector2(0.155, 0.155)
-focus_mode = 0
-mouse_filter = 2
 texture_normal = ExtResource("7_qmssh")
 texture_focused = ExtResource("9_u3d3j")
 stretch_mode = 4
@@ -273,8 +252,6 @@ offset_top = 122.00003
 offset_right = 1018.0
 offset_bottom = 622.00006
 scale = Vector2(0.155, 0.155)
-focus_mode = 0
-mouse_filter = 2
 texture_normal = ExtResource("8_u3d3j")
 texture_focused = ExtResource("9_u3d3j")
 stretch_mode = 4
@@ -288,8 +265,6 @@ offset_top = 194.00003
 offset_right = 943.0
 offset_bottom = 694.0
 scale = Vector2(0.155, 0.155)
-focus_mode = 0
-mouse_filter = 2
 texture_normal = ExtResource("9_idin7")
 texture_focused = ExtResource("9_u3d3j")
 stretch_mode = 4
@@ -303,8 +278,6 @@ offset_top = 267.0
 offset_right = 943.0
 offset_bottom = 767.0
 scale = Vector2(0.155, 0.155)
-focus_mode = 0
-mouse_filter = 2
 texture_normal = ExtResource("10_6d0h3")
 texture_focused = ExtResource("9_u3d3j")
 stretch_mode = 4
@@ -318,8 +291,6 @@ offset_top = 338.0
 offset_right = 943.0
 offset_bottom = 838.0
 scale = Vector2(0.155, 0.155)
-focus_mode = 0
-mouse_filter = 2
 texture_normal = ExtResource("11_4fxaf")
 texture_focused = ExtResource("9_u3d3j")
 stretch_mode = 4
@@ -333,8 +304,6 @@ offset_top = 267.0
 offset_right = 1018.0
 offset_bottom = 767.0
 scale = Vector2(0.155, 0.155)
-focus_mode = 0
-mouse_filter = 2
 texture_normal = ExtResource("12_q8s6r")
 texture_focused = ExtResource("9_u3d3j")
 stretch_mode = 4
@@ -357,8 +326,6 @@ position = Vector2(373, 342)
 [connection signal="focus_exited" from="MapSelection/BTNPP/Button" to="MapSelection/BTNPP" method="_on_button_focus_exited"]
 [connection signal="focus_entered" from="MapSelection/BTNRU/Button" to="MapSelection/BTNRU" method="_on_button_focus_entered"]
 [connection signal="focus_exited" from="MapSelection/BTNRU/Button" to="MapSelection/BTNRU" method="_on_button_focus_exited"]
-[connection signal="focus_entered" from="MapSelection/BTNRU/Button2" to="MapSelection/BTNRU" method="_on_button_focus_entered"]
-[connection signal="focus_exited" from="MapSelection/BTNRU/Button2" to="MapSelection/BTNRU" method="_on_button_focus_exited"]
 [connection signal="focus_entered" from="CharacterSelection/AgroButton" to="." method="_on_agro_button_focus_entered"]
 [connection signal="pressed" from="CharacterSelection/AgroButton" to="." method="_on_agro_button_pressed"]
 [connection signal="focus_entered" from="CharacterSelection/InfoButton" to="." method="_on_info_button_focus_entered"]
