@@ -46,7 +46,7 @@ func _ready() -> void:
 	
 	Global.points_p1 = 0
 	Global.points_p2 = 0
-	$RandomButton.grab_focus()
+	$MapSelection/RandomButton.grab_focus()
 
 func _process(_delta: float) -> void:
 	

@@ -15,8 +15,11 @@
 [ext_resource type="Texture2D" uid="uid://bajdhys2sfs86" path="res://Assets/Sprites/MolduraP1.png" id="9_u3d3j"]
 [ext_resource type="Texture2D" uid="uid://d0a6mdpilwqo3" path="res://Assets/Sprites/meioIcone.png" id="10_6d0h3"]
 [ext_resource type="Texture2D" uid="uid://cneat31634rr2" path="res://Assets/Sprites/geoIcone.png" id="11_4fxaf"]
+[ext_resource type="Texture2D" uid="uid://dd8bsepnb4hnd" path="res://Assets/Sprites/IconEmpty(red64).png" id="11_q8s6r"]
+[ext_resource type="Texture2D" uid="uid://drl76dcyxl8fb" path="res://Assets/Sprites/Mapas/PP.jpeg" id="12_eq144"]
 [ext_resource type="Texture2D" uid="uid://c3kvhnyc05gdv" path="res://Assets/Sprites/admIcone.png" id="12_q8s6r"]
-[ext_resource type="Texture2D" uid="uid://bdloore0yrnbx" path="res://Assets/Sprites/IconEmpty.png" id="13_eq144"]
+[ext_resource type="Texture2D" uid="uid://b37oabfy5lrx1" path="res://Assets/Sprites/Mapas/Pátio.png" id="12_qsqa8"]
+[ext_resource type="Texture2D" uid="uid://cgx4gh2uojpv7" path="res://Assets/Sprites/Mapas/RU.jpg" id="14_7h5xr"]
 [ext_resource type="FontFile" uid="uid://bqb4qisw5f025" path="res://Assets/Fonts/minecraft_font.ttf" id="18_4fxaf"]
 
 [node name="SelectionScreen" type="ColorRect" unique_id=516342070]
@@ -72,22 +75,6 @@ offset_bottom = 41.0
 texture = ExtResource("5_wi4oh")
 expand_mode = 3
 
-[node name="Regua" type="ColorRect" parent="." unique_id=392649121]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 269.0
-offset_top = 298.0
-offset_right = 278.0
-offset_bottom = 348.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 1, 0, 1)
-
 [node name="Personagem1" type="TextureRect" parent="." unique_id=657572400]
 layout_mode = 0
 offset_left = -120.0
@@ -136,56 +123,108 @@ offset_bottom = 148.00005
 
 [node name="RandomButton" type="TextureButton" parent="MapSelection" unique_id=751975053]
 layout_mode = 0
-offset_right = 500.0
-offset_bottom = 500.0
+offset_left = 74.0
+offset_top = -1.0000305
+offset_right = 574.0
+offset_bottom = 498.99997
 scale = Vector2(0.21, 0.21)
 texture_normal = ExtResource("7_u3d3j")
 texture_focused = ExtResource("8_idin7")
 stretch_mode = 4
 script = ExtResource("9_6d0h3")
 
-[node name="EmptyButton" type="TextureButton" parent="MapSelection" unique_id=404822433]
+[node name="BTNPatio" type="NinePatchRect" parent="MapSelection" unique_id=605612528]
 layout_mode = 0
-offset_left = 14.0
-offset_top = 229.99995
-offset_right = 514.0
-offset_bottom = 729.99994
-scale = Vector2(0.155, 0.155)
-texture_normal = ExtResource("13_eq144")
-texture_focused = ExtResource("9_u3d3j")
-stretch_mode = 4
-script = ExtResource("9_6d0h3")
+offset_left = 91.99994
+offset_top = 88.99991
+offset_right = 160.99994
+offset_bottom = 157.99991
+texture = ExtResource("11_q8s6r")
+region_rect = Rect2(3, 3, 58, 57)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
 
-[node name="EmptyButton2" type="TextureButton" parent="MapSelection" unique_id=95418231]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 159.00002
-offset_right = 555.9353
-offset_bottom = 659.00006
-scale = Vector2(0.155, 0.155)
-texture_normal = ExtResource("13_eq144")
-texture_focused = ExtResource("9_u3d3j")
-stretch_mode = 4
-script = ExtResource("9_6d0h3")
+[node name="TextureRect" type="TextureRect" parent="MapSelection/BTNPatio" unique_id=1772594090]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0000305
+offset_top = 2.0000458
+offset_right = -2.9999695
+offset_bottom = -0.9999542
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_qsqa8")
+expand_mode = 1
 
-[node name="EmptyButton3" type="TextureButton" parent="MapSelection" unique_id=226256743]
+[node name="BTNPP" type="NinePatchRect" parent="MapSelection" unique_id=1377894900]
 layout_mode = 0
-offset_left = 14.0
-offset_top = 85.999985
-offset_right = 514.0
-offset_bottom = 586.0
-scale = Vector2(0.155, 0.155)
-texture_normal = ExtResource("13_eq144")
-texture_focused = ExtResource("9_u3d3j")
-stretch_mode = 4
-script = ExtResource("9_6d0h3")
+offset_left = 91.99985
+offset_top = 162.99983
+offset_right = 160.99985
+offset_bottom = 231.99983
+texture = ExtResource("11_q8s6r")
+region_rect = Rect2(3, 3, 58, 57)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="MapSelection/BTNPP" unique_id=942901017]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0000305
+offset_top = 2.0000458
+offset_right = -2.9999695
+offset_bottom = -0.9999542
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_eq144")
+expand_mode = 1
+
+[node name="BTNRU" type="NinePatchRect" parent="MapSelection" unique_id=1408046972]
+layout_mode = 0
+offset_left = 92.125
+offset_top = 233.62
+offset_right = 161.12488
+offset_bottom = 302.61993
+texture = ExtResource("11_q8s6r")
+region_rect = Rect2(3, 3, 58, 57)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="MapSelection/BTNRU" unique_id=892917296]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0000305
+offset_top = 2.0000458
+offset_right = -2.9999695
+offset_bottom = -0.9999542
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_7h5xr")
+expand_mode = 1
 
 [node name="CharacterSelection" type="Control" parent="." unique_id=1184891398]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="AgroButton" type="TextureButton" parent="CharacterSelection" unique_id=1059883896]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 443.00003
 offset_top = 122.00003
@@ -200,6 +239,7 @@ stretch_mode = 4
 script = ExtResource("9_6d0h3")
 
 [node name="InfoButton" type="TextureButton" parent="CharacterSelection" unique_id=476158155]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 518.0
 offset_top = 122.00003
@@ -214,6 +254,7 @@ stretch_mode = 4
 script = ExtResource("9_6d0h3")
 
 [node name="AlimButton" type="TextureButton" parent="CharacterSelection" unique_id=1765905952]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 443.00003
 offset_top = 194.00003
@@ -228,6 +269,7 @@ stretch_mode = 4
 script = ExtResource("9_6d0h3")
 
 [node name="MeioButton" type="TextureButton" parent="CharacterSelection" unique_id=550664480]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 443.00003
 offset_top = 267.0
@@ -242,6 +284,7 @@ stretch_mode = 4
 script = ExtResource("9_6d0h3")
 
 [node name="GeoButton" type="TextureButton" parent="CharacterSelection" unique_id=213126494]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 443.00003
 offset_top = 338.0
@@ -256,6 +299,7 @@ stretch_mode = 4
 script = ExtResource("9_6d0h3")
 
 [node name="AdmButton" type="TextureButton" parent="CharacterSelection" unique_id=49341750]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 518.0
 offset_top = 267.0
@@ -268,6 +312,15 @@ texture_normal = ExtResource("12_q8s6r")
 texture_focused = ExtResource("9_u3d3j")
 stretch_mode = 4
 script = ExtResource("9_6d0h3")
+
+[node name="MKPatio" type="Marker2D" parent="." unique_id=1736001178]
+position = Vector2(373, 198)
+
+[node name="MKPP" type="Marker2D" parent="." unique_id=504174067]
+position = Vector2(373, 271)
+
+[node name="MKRU" type="Marker2D" parent="." unique_id=151920029]
+position = Vector2(373, 342)
 
 [connection signal="focus_entered" from="MapSelection/RandomButton" to="." method="_on_random_button_focus_entered"]
 [connection signal="pressed" from="MapSelection/RandomButton" to="." method="_on_random_button_pressed"]

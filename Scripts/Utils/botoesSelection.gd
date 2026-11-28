@@ -11,7 +11,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var botao = get_viewport().gui_get_focus_owner()
-	if botao != null and botao.name == "RandomButton" and Global.Player1 == null:
+	if botao and botao.name == "RandomButton" and Global.Player1 == null:
 		texture_focused = MolduraRandom
 	else:
 		if botao != null and botao.name == "RandomButton":
@@ -21,4 +21,3 @@ func _process(delta: float) -> void:
 				texture_focused = MolduraP1
 			else: 
 				texture_focused = MolduraP2
-		
