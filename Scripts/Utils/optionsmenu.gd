@@ -2,9 +2,11 @@ extends ColorRect
 
 var fechando := false
 var pronto := false   # só aceita fechar depois que a animação de entrada termina
+var estava_pausado := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	estava_pausado = get_tree().paused      # guarda antes de pausar
 	get_tree().paused = true
 
 	$TextureRect/SliderGeral.set_value_no_signal(_ler_bus("Master"))
@@ -98,4 +100,4 @@ func _on_slider_musica_value_changed(value: float) -> void:
 	_set_bus("Music", value)
 
 func _exit_tree() -> void:
-	get_tree().paused = false
+	get_tree().paused = estava_pausado
