@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dgbhhlfqmotfp"]
 
-[ext_resource type="Texture2D" uid="uid://b37oabfy5lrx1" path="res://Assets/Sprites/Mapas/Pátio.png" id="1_2exak"]
+[ext_resource type="Texture2D" uid="uid://b37oabfy5lrx1" path="res://Assets/Sprites/Mapas/Patio.png" id="1_2exak"]
 [ext_resource type="Script" uid="uid://pkxs7c2efs16" path="res://Scenes/Scenarios/Stages/CameraShake.gd" id="2_2exak"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbvaf"]

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cj5l0p1ejypaj" path="res://Assets/Sprites/VOLTAR.png" id="5_wi4oh"]
 [ext_resource type="Texture2D" uid="uid://16qyfpwfsllx" path="res://Assets/Sprites/AgroIcone.png" id="7_qmssh"]
 [ext_resource type="Texture2D" uid="uid://d3ee7e7clenem" path="res://Assets/Sprites/RandomButton.png" id="7_u3d3j"]
+[ext_resource type="Script" uid="uid://ct3moov5cy65l" path="res://Scenes/UI/map_selection.gd" id="8_7h5xr"]
 [ext_resource type="Texture2D" uid="uid://ce3g3hjhtrebi" path="res://Assets/Sprites/FundoRandom.png" id="8_idin7"]
 [ext_resource type="Texture2D" uid="uid://c2ii7nyugxrq8" path="res://Assets/Sprites/InfoIcone.png" id="8_u3d3j"]
 [ext_resource type="Script" uid="uid://c3r7h4q5cys7b" path="res://Scripts/Utils/botoesSelection.gd" id="9_6d0h3"]
@@ -18,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://dd8bsepnb4hnd" path="res://Assets/Sprites/IconEmpty(red64).png" id="11_q8s6r"]
 [ext_resource type="Texture2D" uid="uid://drl76dcyxl8fb" path="res://Assets/Sprites/Mapas/PP.jpeg" id="12_eq144"]
 [ext_resource type="Texture2D" uid="uid://c3kvhnyc05gdv" path="res://Assets/Sprites/admIcone.png" id="12_q8s6r"]
-[ext_resource type="Texture2D" uid="uid://b37oabfy5lrx1" path="res://Assets/Sprites/Mapas/Pátio.png" id="12_qsqa8"]
+[ext_resource type="Texture2D" uid="uid://b37oabfy5lrx1" path="res://Assets/Sprites/Mapas/Patio.png" id="12_qsqa8"]
 [ext_resource type="Texture2D" uid="uid://cgx4gh2uojpv7" path="res://Assets/Sprites/Mapas/RU.jpg" id="14_7h5xr"]
 [ext_resource type="FontFile" uid="uid://bqb4qisw5f025" path="res://Assets/Fonts/minecraft_font.ttf" id="18_4fxaf"]
 
@@ -120,6 +121,7 @@ offset_left = 355.00003
 offset_top = 108.000046
 offset_right = 395.00003
 offset_bottom = 148.00005
+script = ExtResource("8_7h5xr")
 
 [node name="RandomButton" type="TextureButton" parent="MapSelection" unique_id=751975053]
 layout_mode = 0
@@ -164,9 +166,9 @@ expand_mode = 1
 [node name="BTNPP" type="NinePatchRect" parent="MapSelection" unique_id=1377894900]
 layout_mode = 0
 offset_left = 91.99985
-offset_top = 162.99983
+offset_top = 160.99995
 offset_right = 160.99985
-offset_bottom = 231.99983
+offset_bottom = 229.99995
 texture = ExtResource("11_q8s6r")
 region_rect = Rect2(3, 3, 58, 57)
 patch_margin_left = 5
