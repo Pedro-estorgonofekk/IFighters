@@ -75,12 +75,12 @@ func _process(_delta: float) -> void:
 			$Personagem2.texture = null
 			$Nome2.text = ""
 			$Personagem1.scale = Vector2(0.9,0.9)
-			$RandomButton.grab_focus()
+			$MapSelection/RandomButton.grab_focus()
 		elif Global.Player2 != null:
 			Global.Player2 = null
 			$Personagem2.texture = null
 			$Nome2.text = ""
-			$RandomButton.grab_focus()
+			$MapSelection/RandomButton.grab_focus()
 
 func SelectCharacter(character: String) -> void:
 	var personagem = personagens[character]

@@ -34,6 +34,9 @@ func SpawnPlayers():
 	p2.global_position = P2Spawn.global_position
 	p2.get_node("AnimatedSprite2D").flip_h = true
 		
+	$Ponto.visible = true
+	$Ponto2.visible = true
+	
 	add_child(p2)
 
 

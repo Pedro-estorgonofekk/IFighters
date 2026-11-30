@@ -149,10 +149,12 @@ mouse_filter = 2
 script = ExtResource("10_srljh")
 
 [node name="Ponto" parent="." unique_id=1156504210 instance=ExtResource("11_g3dba")]
+visible = false
 offset = Vector2(330.005, 54)
 transform = Transform2D(0.5, 0, 0, 0.5, 330.005, 54)
 
 [node name="Ponto2" parent="." unique_id=876738557 instance=ExtResource("12_uxghj")]
+visible = false
 offset = Vector2(592.795, 54)
 transform = Transform2D(0.5, 0, 0, 0.5, 592.795, 54)
 
