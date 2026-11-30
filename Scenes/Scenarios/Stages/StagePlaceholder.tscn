@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dgbhhlfqmotfp"]
 
-[ext_resource type="Texture2D" uid="uid://b37oabfy5lrx1" path="res://Assets/Sprites/Mapas/Patio.png" id="1_2exak"]
+[ext_resource type="Texture2D" uid="uid://mr2ddspbur8q" path="res://Assets/Sprites/Mapas/Patio.png" id="1_2exak"]
 [ext_resource type="Script" uid="uid://brhbsdxavc8cd" path="res://Scripts/Utils/stage_picker.gd" id="1_jhxel"]
 [ext_resource type="Script" uid="uid://pkxs7c2efs16" path="res://Scenes/Scenarios/Stages/CameraShake.gd" id="2_2exak"]
+[ext_resource type="Texture2D" uid="uid://b7qop2pqleg8c" path="res://Assets/Sprites/Mapas/RU.jpg" id="2_jhxel"]
+[ext_resource type="Texture2D" uid="uid://d04jqmfar0d6w" path="res://Assets/Sprites/Mapas/PP.jpeg" id="3_52eef"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbvaf"]
 size = Vector2(960, 20)
@@ -13,21 +15,34 @@ size = Vector2(20, 540)
 [node name="Stage" type="Node2D" unique_id=716982872]
 script = ExtResource("1_jhxel")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=503197157]
+[node name="BackgroundPa" type="Sprite2D" parent="." unique_id=503197157]
 scale = Vector2(0.664, 0.664)
 texture = ExtResource("1_2exak")
 
-[node name="Floor" type="StaticBody2D" parent="." unique_id=1251637829]
-position = Vector2(0, 260)
+[node name="BackgroundPP" type="Sprite2D" parent="." unique_id=264653988]
+visible = false
+texture_filter = 1
+position = Vector2(-1.4543533e-05, -2.3841858e-06)
+scale = Vector2(0.87272716, 0.87947875)
+texture = ExtResource("3_52eef")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1575228594]
-shape = SubResource("RectangleShape2D_tbvaf")
+[node name="BackgroundRU" type="Sprite2D" parent="." unique_id=30510283]
+visible = false
+position = Vector2(-1.168251e-05, -1.04904175e-05)
+scale = Vector2(0.8727273, 0.8794789)
+texture = ExtResource("2_jhxel")
 
 [node name="P1Spawn" type="Marker2D" parent="." unique_id=1666656760]
 position = Vector2(-240, 0)
 
 [node name="P2Spawn" type="Marker2D" parent="." unique_id=1594026796]
 position = Vector2(240, 0)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1251637829]
+position = Vector2(0, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1575228594]
+shape = SubResource("RectangleShape2D_tbvaf")
 
 [node name="RightBound" type="StaticBody2D" parent="." unique_id=1607743861]
 position = Vector2(490, 0)
@@ -42,6 +57,9 @@ position = Vector2(-490, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBound" unique_id=246031787]
 position = Vector2(0, -12.5)
 shape = SubResource("RectangleShape2D_htk83")
+
+[node name="Failzone" type="StaticBody2D" parent="." unique_id=1754191039]
+position = Vector2(490, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2057569338 groups=["Camera"]]
 script = ExtResource("2_2exak")
