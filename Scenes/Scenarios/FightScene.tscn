@@ -182,10 +182,16 @@ offset_right = 81.0
 offset_bottom = 93.0
 
 [node name="Ponto" parent="." unique_id=1156504210 instance=ExtResource("11_g3dba")]
-position = Vector2(330.005, 54)
+offset_left = 330.005
+offset_top = 54.0
+offset_right = 330.005
+offset_bottom = 54.0
 
 [node name="Ponto2" parent="." unique_id=876738557 instance=ExtResource("12_uxghj")]
-position = Vector2(592.795, 54)
+offset_left = 592.795
+offset_top = 54.0
+offset_right = 592.795
+offset_bottom = 54.0
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=950776058]
 stream = ExtResource("13_uxghj")

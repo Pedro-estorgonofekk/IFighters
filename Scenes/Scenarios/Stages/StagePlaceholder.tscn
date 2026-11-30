@@ -32,17 +32,17 @@ position = Vector2(-1.168251e-05, -1.04904175e-05)
 scale = Vector2(0.8727273, 0.8794789)
 texture = ExtResource("2_jhxel")
 
-[node name="Floor" type="StaticBody2D" parent="." unique_id=1251637829]
-position = Vector2(0, 260)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1575228594]
-shape = SubResource("RectangleShape2D_tbvaf")
-
 [node name="P1Spawn" type="Marker2D" parent="." unique_id=1666656760]
 position = Vector2(-240, 0)
 
 [node name="P2Spawn" type="Marker2D" parent="." unique_id=1594026796]
 position = Vector2(240, 0)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1251637829]
+position = Vector2(0, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1575228594]
+shape = SubResource("RectangleShape2D_tbvaf")
 
 [node name="RightBound" type="StaticBody2D" parent="." unique_id=1607743861]
 position = Vector2(490, 0)
@@ -57,6 +57,9 @@ position = Vector2(-490, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBound" unique_id=246031787]
 position = Vector2(0, -12.5)
 shape = SubResource("RectangleShape2D_htk83")
+
+[node name="Failzone" type="StaticBody2D" parent="." unique_id=1754191039]
+position = Vector2(490, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2057569338 groups=["Camera"]]
 script = ExtResource("2_2exak")

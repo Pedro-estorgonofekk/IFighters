@@ -12,6 +12,8 @@ extends Node2D
 
 @onready var curtain: AnimatedSprite2D = $Curtain
 
+const stage_bounds := Rect2(-500.0, -290.0, 1000.0, 580.0)
+
 signal round_ended
 
 var player_1 = Global.Player1
@@ -23,6 +25,7 @@ var p2 = load(player_2).instantiate()
 var round_over: bool = false
 
 var pause = preload("res://Scenes/UI/pause_menu.tscn")
+
 func SpawnPlayers():
 	if player_1 == player_2:
 		p2.modulate = Color(0.6, 0.6, 1)
@@ -39,6 +42,7 @@ func SpawnPlayers():
 	$Ponto2.visible = true
 	
 	add_child(p2)
+	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not has_node("Pause"):
 		var camada := CanvasLayer.new()
@@ -53,9 +57,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	$TimerLabel.text = str(int($Timer.time_left))
-
+	CheckBounds(p1, get_node("Stage").get_node("P1Spawn"))
+	
 func _ready():
 	#curtain.play("default")
 	await curtain.animation_finished
@@ -209,3 +214,11 @@ func VictoryScene(win_id: int):
 	scene.character_p2 = p2
 	
 	add_child(scene)
+	
+func CheckBounds(player: CharacterBody2D, spawn: Marker2D):
+	if !player:
+		return
+	
+	if not stage_bounds.has_point(player.global_position):
+		player.global_position = spawn.global_position
+		player.velocity = Vector2.ZERO

@@ -4,6 +4,8 @@ extends Node2D
 @onready var bg_pp = $BackgroundPP
 @onready var bg_ru = $BackgroundRU
 
+const stage_bounds := Rect2(-500.0, -290.0, 1000.0, 580.0)
+
 func _ready() -> void:
 	apply_background(Global.selected_map)
 
