@@ -13,8 +13,8 @@
 [ext_resource type="Script" uid="uid://ddlcq877htq32" path="res://Scripts/Utils/DynamicVignette.gd" id="10_srljh"]
 [ext_resource type="PackedScene" uid="uid://r15no8k2q6im" path="res://Scenes/UI/ponto.tscn" id="11_g3dba"]
 [ext_resource type="PackedScene" uid="uid://x2t3l5i5trv2" path="res://Scenes/UI/ponto_2.tscn" id="12_uxghj"]
+[ext_resource type="FontFile" uid="uid://bqb4qisw5f025" path="res://Assets/Fonts/minecraft_font.ttf" id="13_rtiid"]
 [ext_resource type="AudioStream" uid="uid://cocg7geb8qggf" path="res://Assets/Audios/IFighters-tema-de-luta.wav" id="13_uxghj"]
-[ext_resource type="Texture2D" uid="uid://cj1rmikd2d54a" path="res://Assets/Sprites/VictoryScene/curtina1.png" id="15_x461h"]
 [ext_resource type="Texture2D" uid="uid://bqd8j0kevgvc8" path="res://Assets/Sprites/VictoryScene/curtina2.png" id="16_c63v8"]
 [ext_resource type="Texture2D" uid="uid://bj7hkguxcnvj" path="res://Assets/Sprites/VictoryScene/curtina3.png" id="17_wls22"]
 [ext_resource type="Texture2D" uid="uid://dmt10e6hix6qw" path="res://Assets/Sprites/VictoryScene/curtinafinal.png" id="18_otg0a"]
@@ -25,10 +25,6 @@ shader_parameter/alpha = 1.0
 shader_parameter/inner_radius = 0.330000015675
 shader_parameter/outer_radius = 0.90000004275
 shader_parameter/vignette_color = Color(0, 0, 0, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_56bih"]
-atlas = ExtResource("15_x461h")
-region = Rect2(0, 0, 192, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lek3c"]
 atlas = ExtResource("16_c63v8")
@@ -49,9 +45,6 @@ animations = [{
 "texture": null
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_56bih")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_lek3c")
 }, {
 "duration": 1.0,
@@ -68,9 +61,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lek3c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_56bih")
 }, {
 "duration": 1.0,
 "texture": null
@@ -148,15 +138,54 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("10_srljh")
 
+[node name="TimerLabel" type="Label" parent="." unique_id=1132256848]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 459.0
+offset_top = 14.0
+offset_right = 501.0
+offset_bottom = 57.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("13_rtiid")
+theme_override_font_sizes/font_size = 28
+text = "00"
+horizontal_alignment = 1
+
+[node name="P2Icon" type="ColorRect" parent="." unique_id=1240820648]
+clip_children = 1
+offset_left = 909.92
+offset_top = 3.0
+offset_right = 959.92
+offset_bottom = 53.0
+
+[node name="TextureRect" type="TextureRect" parent="P2Icon" unique_id=565303428]
+layout_mode = 0
+offset_left = -26.919983
+offset_top = -11.0
+offset_right = 89.08002
+offset_bottom = 93.0
+flip_h = true
+
+[node name="P1Icon" type="ColorRect" parent="." unique_id=1960647195]
+clip_children = 1
+offset_left = -1.0
+offset_top = 3.0
+offset_right = 49.0
+offset_bottom = 53.0
+
+[node name="TextureRect" type="TextureRect" parent="P1Icon" unique_id=1324304732]
+layout_mode = 0
+offset_left = -35.0
+offset_top = -11.0
+offset_right = 81.0
+offset_bottom = 93.0
+
 [node name="Ponto" parent="." unique_id=1156504210 instance=ExtResource("11_g3dba")]
-visible = false
-offset = Vector2(330.005, 54)
-transform = Transform2D(0.5, 0, 0, 0.5, 330.005, 54)
+position = Vector2(330.005, 54)
 
 [node name="Ponto2" parent="." unique_id=876738557 instance=ExtResource("12_uxghj")]
-visible = false
-offset = Vector2(592.795, 54)
-transform = Transform2D(0.5, 0, 0, 0.5, 592.795, 54)
+position = Vector2(592.795, 54)
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=950776058]
 stream = ExtResource("13_uxghj")
@@ -177,3 +206,9 @@ position = Vector2(479.99997, 281.50003)
 scale = Vector2(4.9999995, 5.8645835)
 sprite_frames = SubResource("SpriteFrames_llu7j")
 autoplay = "default"
+
+[node name="Timer" type="Timer" parent="." unique_id=1973942709]
+wait_time = 14.049
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

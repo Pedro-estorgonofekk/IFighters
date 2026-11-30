@@ -14,8 +14,8 @@ signal map_selected(map: String)
 @onready var p1 = $"../Personagem1"
 
 var map_paths = {
-	"Patio": "res://Assets/Sprites/Mapas/Patio.jpg",
-	"PP": "res://Assets/Sprites/Mapas/PP.jpg",
+	"Patio": "res://Assets/Sprites/Mapas/Patio.png",
+	"PP": "res://Assets/Sprites/Mapas/PP.jpeg",
 	"RU": "res://Assets/Sprites/Mapas/RU.jpg"
 }
 
