@@ -32,6 +32,6 @@ func Heal(amount: int):
 	for i in range(life_ticks):
 		health.Heal(amount)
 		get_tree().call_group("Camera", "ApplyShake", 0.5)
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(0.5).timeout
 		
 	SunMovement(false)
