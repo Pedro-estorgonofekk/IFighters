@@ -37,7 +37,8 @@ animations = [{
 [node name="Node2D" type="Node2D" unique_id=868950534]
 z_index = 1
 script = ExtResource("1_dmv6n")
-life_ticks = 4
+life_ticks = 31
+life_regen = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=506727540]
 position = Vector2(483, 145)

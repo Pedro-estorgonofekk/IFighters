@@ -140,6 +140,13 @@ func _on_p2_health_changed(currentHealth):
 func _on_health_depleted() -> void:
 	var hp1 = p1.get_node("Health").playerHealth
 	var hp2 = p2.get_node("Health").playerHealth
+
+	if hp1 > hp2:
+		Global.points_p1 += 1
+	elif hp1 < hp2:
+		Global.points_p2 += 1
+	else:
+		print("Empate")
 	
 	if round_over:
 		return
@@ -148,12 +155,6 @@ func _on_health_depleted() -> void:
 	if get_tree() == null:
 		return
 	
-	if hp1 > hp2:
-		Global.points_p1 += 1
-	elif hp1 < hp2:
-		Global.points_p2 += 1
-	else:
-		print("Empate")
 	
 	Engine.time_scale = 0.1
 	await get_tree().create_timer(2.0, true, false, true).timeout
