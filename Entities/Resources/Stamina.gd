@@ -9,7 +9,7 @@ signal StaminaExhausted
 var current_stamina: float
 
 func _ready() -> void:
-	current_stamina = max_stamina
+	current_stamina = 25.0
 	
 func HasStamina(amount: float):
 	return current_stamina >= amount

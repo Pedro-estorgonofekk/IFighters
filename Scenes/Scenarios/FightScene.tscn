@@ -147,6 +147,7 @@ offset_top = 14.0
 offset_right = 501.0
 offset_bottom = 57.0
 grow_horizontal = 2
+theme_override_constants/outline_size = 9
 theme_override_fonts/font = ExtResource("13_rtiid")
 theme_override_font_sizes/font_size = 28
 text = "00"
@@ -214,7 +215,7 @@ sprite_frames = SubResource("SpriteFrames_llu7j")
 autoplay = "default"
 
 [node name="Timer" type="Timer" parent="." unique_id=1973942709]
-wait_time = 14.049
+wait_time = 90.0
 autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

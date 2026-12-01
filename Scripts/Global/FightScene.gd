@@ -59,7 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	$TimerLabel.text = str(int($Timer.time_left))
-	CheckBounds(p1, get_node("Stage").get_node("P1Spawn"))
+	#CheckBounds(p1, get_node("Stage").get_node("P1Spawn"))
 	
 func _ready():
 	#curtain.play("default")
