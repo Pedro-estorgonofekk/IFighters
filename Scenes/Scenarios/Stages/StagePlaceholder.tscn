@@ -10,7 +10,7 @@
 size = Vector2(960, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htk83"]
-size = Vector2(20, 540)
+size = Vector2(20, 577.25)
 
 [node name="Stage" type="Node2D" unique_id=716982872]
 script = ExtResource("1_jhxel")
@@ -44,18 +44,25 @@ position = Vector2(0, 260)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1575228594]
 shape = SubResource("RectangleShape2D_tbvaf")
 
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=1608968565]
+position = Vector2(0, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=1564807082]
+position = Vector2(0, -517)
+shape = SubResource("RectangleShape2D_tbvaf")
+
 [node name="RightBound" type="StaticBody2D" parent="." unique_id=1607743861]
 position = Vector2(490, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightBound" unique_id=601438544]
-position = Vector2(0, -2)
+position = Vector2(0, -13.375)
 shape = SubResource("RectangleShape2D_htk83")
 
 [node name="LeftBound" type="StaticBody2D" parent="." unique_id=741532522]
 position = Vector2(-490, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBound" unique_id=246031787]
-position = Vector2(0, -12.5)
+position = Vector2(0, -19.75)
 shape = SubResource("RectangleShape2D_htk83")
 
 [node name="Failzone" type="StaticBody2D" parent="." unique_id=1754191039]
