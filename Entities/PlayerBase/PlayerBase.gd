@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 # 1. Definição dos Estados
-enum State { IDLE, MOVE, CROUCH, JUMP, FALL, DASH, HURT, PUNCH, ULT, THROW }
+enum State { IDLE, MOVE, CROUCH, JUMP, FALL, LAND, DASH, HURT, PUNCH, ULT, THROW, DEFEAT }
 var current_state: State = State.IDLE
 
 # Referências de Nós
@@ -9,6 +9,7 @@ var current_state: State = State.IDLE
 @onready var hitbox := $Hitbox
 @onready var hurtbox := $Hurtbox
 @onready var stamina := $Attacks/Stamina
+@onready var line := $Line2D
 
 # Collision Shapes do Corpo
 @onready var cs_idle := $CSIdle
@@ -22,6 +23,9 @@ var current_state: State = State.IDLE
 @onready var cs_crouch_hurt := $Hurtbox/CSCrouchHurt
 
 @export_range(1, 2) var player_id: int
+@export var max_point := 20
+@export var ghost_trail: PackedScene
+@export var dust: PackedScene
 
 # Constantes de Física
 const SPEED = 300.0
@@ -47,11 +51,18 @@ var action_ult: String
 
 # Variáveis Auxiliares
 var opponent: CharacterBody2D 
-
+var ghost_timer := 0.0
+var ghost_interval := 0.03
+var base_scale: Vector2
+var control: bool = true
+var win: bool = false
 
 func _ready() -> void:
 	SetupPlayer()
 	DisableCollision()
+	
+	line.visible = false
+	base_scale = anim.scale
 	
 	if anim and not anim.animation_finished.is_connected(_on_animation_finished):
 		anim.animation_finished.connect(_on_animation_finished)
@@ -75,7 +86,11 @@ func _physics_process(delta: float) -> void:
 	# Gravidade extra no ar
 	if not is_on_floor() and current_state != State.DASH:
 		velocity += get_gravity() * delta * 1.3
-
+	
+	line.add_point(global_position)
+	if line.get_point_count() > max_point:
+		line.remove_point(0)
+	
 	# Lógica dos estados
 	match current_state:
 		State.IDLE:
@@ -98,7 +113,9 @@ func _physics_process(delta: float) -> void:
 			StateThrow()
 		State.ULT:
 			StateUlt()
-
+		State.DEFEAT:
+			StateDefeat()
+		
 	OpponentCollision()
 	move_and_slide()
 
@@ -136,7 +153,6 @@ func SetupPlayer() -> void:
 		hurtbox.collision_layer = 8
 		hurtbox.collision_mask = 1
 
-
 func FindOpponent() -> void:
 	var players = get_tree().get_nodes_in_group("Player")
 	for i in players:
@@ -155,6 +171,7 @@ func FaceDirection() -> void:
 	var dir = -1.0 if mirando_esquerda else 1.0
 	hitbox.scale.x = dir
 	hurtbox.scale.x = dir
+	
 	cs_idle.scale.x = dir
 	cs_crouch.scale.x = dir
 
@@ -180,7 +197,7 @@ func DisableCollision() -> void:
 
 func ChangeState(new_state: State) -> void:
 	# Se estiver executando o soco, impede a troca de estado até finalizar
-	if current_state == State.PUNCH and new_state != State.IDLE and new_state != State.HURT:
+	if current_state == State.PUNCH and current_state == State.DEFEAT and new_state != State.IDLE and new_state != State.HURT:
 		return
 
 	current_state = new_state
@@ -223,6 +240,8 @@ func ChangeState(new_state: State) -> void:
 			cs_idle_hurt.visible = true
 			velocity.y = JUMP_VELOCITY
 			anim.play("jump")
+			SquashStretch(Vector2(0.7, 1.3))
+			SpawnDust()
 
 		State.FALL:
 			DisableCollision()
@@ -283,7 +302,12 @@ func ChangeState(new_state: State) -> void:
 			velocity.x = 0
 			anim.play("ult")
 		
-
+		State.DEFEAT:
+			DisableCollision()
+			cs_idle.set_deferred("disabled", false)
+			cs_idle.visible = true
+			
+			anim.play("defeat")
 
 # --- CHECAGEM DE ATAQUES E COMPORTAMENTO ---
 
@@ -311,7 +335,12 @@ func CheckAttacks() -> bool:
 
 func StateIdle() -> void:
 	velocity.x = move_toward(velocity.x, 0, SPEED)
-
+	
+	if win:
+		ChangeState(State.JUMP)
+		return
+	
+	if !control: return
 	if CheckAttacks(): return
 	
 	if TryDash(): return
@@ -328,7 +357,7 @@ func StateIdle() -> void:
 func StateMove() -> void:
 	var direction := Input.get_axis(action_left, action_right)
 
-	if direction != 0:
+	if direction != 0 and control:
 		velocity.x = direction * SPEED
 	else:
 		ChangeState(State.IDLE)
@@ -364,6 +393,13 @@ func StateJump() -> void:
 	if TryDash(): return
 	if CheckAttacks(): return
 	
+	if !control:
+		if current_state == State.JUMP and velocity.y > 0:
+			ChangeState(State.FALL)
+		elif current_state == State.FALL and is_on_floor():
+			ChangeState(State.IDLE)
+		return
+	
 	if velocity.y > 0:
 		ChangeState(State.FALL)
 
@@ -376,6 +412,9 @@ func StateFall() -> void:
 	if CheckAttacks(): return
 	
 	if is_on_floor():
+		SquashStretch(Vector2(1.1, 0.9))
+		SpawnDust()
+		
 		if direction != 0:
 			ChangeState(State.MOVE)
 		else:
@@ -385,12 +424,20 @@ func StateFall() -> void:
 func StateDash(delta: float) -> void:
 	velocity.x = dash_direction * DASH_SPEED
 	dash_timer -= delta
-
+	ghost_timer -= delta
+	line.visible = true
+	
+	if ghost_timer <= 0:
+		ghost_timer = ghost_interval
+		GhostTrail()
+	
 	if dash_timer <= 0:
 		if is_on_floor():
 			ChangeState(State.IDLE)
+			line.visible = false
 		else:
 			ChangeState(State.FALL)
+			line.visible = false
 
 func StateHurt() -> void:
 	var atrito_knockback = 10
@@ -403,6 +450,9 @@ func StateThrow() -> void:
 	velocity.x = move_toward(velocity.x, 0, SPEED)
 	
 func StateUlt() -> void:
+	velocity.x = move_toward(velocity.x, 0, SPEED)
+
+func StateDefeat() -> void:
 	velocity.x = move_toward(velocity.x, 0, SPEED)
 
 # --- CALLBACKS E SISTEMAS AUXILIARES ---
@@ -429,20 +479,45 @@ func _on_received_damage(_damage):
 	if stamina:
 		stamina.Increase(stamina.regen_rate - 2)
 	
-	ApplyHitstop(0.08)	
 	ApplyHitflash()
 	ChangeState(State.HURT)
 	
 
-func ApplyHitstop(duration: float = 0.08):
-	Engine.time_scale = 0.0
-	await get_tree().create_timer(duration, true, false, true).timeout
-	Engine.time_scale = 1.0
-
 func ApplyHitflash():
 	var tween = create_tween()
+	
 	anim.modulate = Color(10, 10, 10, 1)
 	tween.tween_property(anim, "modulate", Color.WHITE, 0.1)
+	
+func GhostTrail():
+	var ghost = ghost_trail.instantiate()
+	
+	ghost.global_position = self.global_position
+	ghost.scale = self.scale
+	
+	get_parent().add_child(ghost)
+	ghost.SetupSprite(anim)
+
+func SpawnDust():
+	if dust:
+		var d = dust.instantiate()
+		
+		d.global_position = self.global_position
+		d.global_position.y = self.global_position.y + 100
+		get_parent().add_child(d)
+		FadeDust(d)
+
+func FadeDust(d):
+	var tween = create_tween()
+	tween.tween_property(d, "modulate:a", 0, 0.5)
+
+func SquashStretch(anim_scale: Vector2, duration: float = 0.15):
+	var tween = create_tween()
+	var target_scale = Vector2(base_scale.x * anim_scale.x, base_scale.y * anim_scale.y)
+	
+	tween.tween_property(anim, "scale", target_scale, duration* 0.4)\
+	.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(anim, "scale", base_scale, duration * 0.6)
 
 func TryDash() -> bool:
 	var direction := Input.get_axis(action_left, action_right)

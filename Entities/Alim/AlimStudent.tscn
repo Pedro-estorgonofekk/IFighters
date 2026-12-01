@@ -3,18 +3,24 @@
 [ext_resource type="PackedScene" uid="uid://cgxtdwxpkgkyd" path="res://Entities/PlayerBase/PlayerBase.tscn" id="1_h68ok"]
 [ext_resource type="Texture2D" uid="uid://n4t6lgh7ydkw" path="res://Entities/Alim/Sprites/em pé.png" id="2_47mw1"]
 [ext_resource type="Texture2D" uid="uid://64ulotpn6o5v" path="res://Entities/Alim/Sprites/agachado1.png" id="2_ewn6j"]
+[ext_resource type="PackedScene" uid="uid://b74105w3wn25c" path="res://Entities/Resources/Dust.tscn" id="2_obwro"]
 [ext_resource type="Texture2D" uid="uid://isdtuc251k54" path="res://Entities/Alim/Sprites/pulo2.png" id="3_hta1d"]
 [ext_resource type="Texture2D" uid="uid://dc0u5r4h8mmbu" path="res://Entities/Alim/Sprites/dashreserva.png" id="4_hta1d"]
 [ext_resource type="Texture2D" uid="uid://dbf3c48ecttjo" path="res://Entities/Alim/Sprites/pulo1-3.png" id="5_k1ax1"]
+[ext_resource type="Texture2D" uid="uid://dmaqveuxj8pv7" path="res://Assets/Sprites/VictoryScene/isplosão1.png" id="6_ydkmi"]
+[ext_resource type="Texture2D" uid="uid://c2rtj4fgelei0" path="res://Assets/Sprites/VictoryScene/isplosão2.png" id="7_0q1t5"]
 [ext_resource type="Texture2D" uid="uid://bigr637b2dsl8" path="res://Entities/Alim/Sprites/forte1-arremesso1.png" id="7_4ky1o"]
 [ext_resource type="Texture2D" uid="uid://b36gtr1mylem5" path="res://Entities/Alim/Sprites/andar1.png" id="7_hta1d"]
 [ext_resource type="Texture2D" uid="uid://dclcd34gfoctj" path="res://Entities/Alim/Sprites/andar2.png" id="8_k1ax1"]
+[ext_resource type="Texture2D" uid="uid://bynoiyc4ulbgo" path="res://Assets/Sprites/VictoryScene/isplosão3.png" id="8_lqaxq"]
 [ext_resource type="Texture2D" uid="uid://dxgi34hri5era" path="res://Entities/Alim/Sprites/paradinho.png" id="8_otmuh"]
 [ext_resource type="Texture2D" uid="uid://dqy1bu5p0unbn" path="res://Entities/Alim/Sprites/forte2-arremesso2.png" id="8_p5jsw"]
 [ext_resource type="Texture2D" uid="uid://b2n202vp180vc" path="res://Entities/Alim/Sprites/arremesso3.png" id="9_qj4l4"]
+[ext_resource type="Texture2D" uid="uid://bjfyj46slrik4" path="res://Assets/Sprites/VictoryScene/isplosão4.png" id="9_wcalj"]
 [ext_resource type="Texture2D" uid="uid://hy47oblrskl7" path="res://Entities/Alim/Sprites/fraco2.png" id="10_oi570"]
 [ext_resource type="PackedScene" uid="uid://cvpae2f6aednh" path="res://Entities/Alim/PanProjectile.tscn" id="10_otmuh"]
 [ext_resource type="Texture2D" uid="uid://dme015goset4l" path="res://Entities/Alim/Sprites/bloqueio.png" id="10_qj4l4"]
+[ext_resource type="Texture2D" uid="uid://rjvadvp2ialt" path="res://Assets/Sprites/VictoryScene/isplosão6.png" id="10_rv102"]
 [ext_resource type="Texture2D" uid="uid://c0267jg11ywhs" path="res://Entities/Alim/Sprites/dano.png" id="11_obwro"]
 [ext_resource type="Texture2D" uid="uid://ckickhk8xb1g3" path="res://Entities/Alim/Sprites/fraco1.png" id="11_w1s02"]
 [ext_resource type="PackedScene" uid="uid://7tyfeb5xofo4" path="res://Entities/Alim/CheeseUltimate.tscn" id="13_lc43v"]
@@ -30,6 +36,26 @@ region = Rect2(0, 0, 92, 92)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ky1o"]
 atlas = ExtResource("4_hta1d")
 region = Rect2(0, 0, 92, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtxcl"]
+atlas = ExtResource("6_ydkmi")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dor5l"]
+atlas = ExtResource("7_0q1t5")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgmvs"]
+atlas = ExtResource("8_lqaxq")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7yrn"]
+atlas = ExtResource("9_wcalj")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v27hd"]
+atlas = ExtResource("10_rv102")
+region = Rect2(0, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qj4l4"]
 atlas = ExtResource("10_qj4l4")
@@ -102,6 +128,29 @@ animations = [{
 }],
 "loop": 0,
 "name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtxcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dor5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgmvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7yrn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v27hd")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"defeat",
 "speed": 5.0
 }, {
 "frames": [{
@@ -197,9 +246,6 @@ size = Vector2(67, 182.36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xnikx"]
 size = Vector2(113, 129.21)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bahen"]
-size = Vector2(22, 23)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwvxx"]
 size = Vector2(67, 182.36)
 
@@ -207,12 +253,13 @@ size = Vector2(67, 182.36)
 size = Vector2(113, 129.21)
 
 [node name="AlimStudent" unique_id=1496453183 instance=ExtResource("1_h68ok")]
+dust = ExtResource("2_obwro")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1860600443]
 position = Vector2(2.999998, 15)
 scale = Vector2(2.457, 2.457)
 sprite_frames = SubResource("SpriteFrames_h68ok")
-animation = &"hurt"
+animation = &"defeat"
 
 [node name="CSIdle" parent="." index="1" unique_id=929478290]
 position = Vector2(1.5, 12.82)
@@ -224,14 +271,12 @@ shape = SubResource("RectangleShape2D_xnikx")
 
 [node name="CSPunchHit" parent="Hitbox" parent_id_path=PackedInt32Array(789786805) index="0" unique_id=1831418601]
 position = Vector2(51, 13.5)
-shape = SubResource("RectangleShape2D_bahen")
 
 [node name="CSIdleHurt" parent="Hurtbox" parent_id_path=PackedInt32Array(2042549355) index="0" unique_id=1767047065]
 position = Vector2(-0.5, 12.82)
 shape = SubResource("RectangleShape2D_dwvxx")
 
 [node name="CSCrouchHurt" parent="Hurtbox" parent_id_path=PackedInt32Array(2042549355) index="1" unique_id=1837800697]
-visible = false
 position = Vector2(-1.5, 39)
 shape = SubResource("RectangleShape2D_3xxhn")
 
