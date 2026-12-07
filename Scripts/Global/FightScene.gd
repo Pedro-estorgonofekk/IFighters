@@ -53,14 +53,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		pmenu.tree_exited.connect(camada.queue_free)
 		camada.add_child(pmenu)
 		add_child(camada)
-		
-		
-
 
 func _process(_delta: float) -> void:
 	$TimerLabel.text = str(int($Timer.time_left))
-	#CheckBounds(p1, get_node("Stage").get_node("P1Spawn"))
-	
+
 func _ready():
 	#curtain.play("default")
 	await curtain.animation_finished
@@ -215,11 +211,3 @@ func VictoryScene(win_id: int):
 	scene.character_p2 = p2
 	
 	add_child(scene)
-	
-func CheckBounds(player: CharacterBody2D, spawn: Marker2D):
-	if !player:
-		return
-	
-	if not stage_bounds.has_point(player.global_position):
-		player.global_position = spawn.global_position
-		player.velocity = Vector2.ZERO

@@ -277,7 +277,6 @@ size = Vector2(50, 155.75)
 size = Vector2(91, 116)
 
 [node name="InfoStudent" unique_id=1496453183 instance=ExtResource("1_55si0")]
-player_id = null
 dust = ExtResource("2_u1yr1")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1860600443]

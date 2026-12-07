@@ -117,6 +117,11 @@ func _physics_process(delta: float) -> void:
 			StateDefeat()
 		
 	OpponentCollision()
+	if not velocity.is_finite():
+		velocity = Vector2.ZERO
+	else:
+		velocity = velocity.limit_length(1800.0)
+		
 	move_and_slide()
 
 
