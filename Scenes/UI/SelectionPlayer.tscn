@@ -1,0 +1,340 @@
+[gd_scene format=3 uid="uid://l4os46uinyb6"]
+
+[ext_resource type="Script" uid="uid://dxn5r1fl6iewp" path="res://Scripts/Utils/selection_player.gd" id="1_g2pff"]
+[ext_resource type="Texture2D" uid="uid://bijp1lgfoqacg" path="res://Assets/Sprites/BG (1).png" id="1_yw2kv"]
+[ext_resource type="Texture2D" uid="uid://do48ivo8dm2qm" path="res://Assets/Sprites/bar.png" id="2_s0s3l"]
+[ext_resource type="Texture2D" uid="uid://buhdqrx85thsg" path="res://Assets/Sprites/SELECT.png" id="3_upbep"]
+[ext_resource type="Texture2D" uid="uid://cc7hlxucwpsuk" path="res://Assets/Sprites/ENTER.png" id="4_yvisi"]
+[ext_resource type="Texture2D" uid="uid://cj5l0p1ejypaj" path="res://Assets/Sprites/VOLTAR.png" id="5_wi4oh"]
+[ext_resource type="Texture2D" uid="uid://16qyfpwfsllx" path="res://Assets/Sprites/AgroIcone.png" id="7_qmssh"]
+[ext_resource type="Texture2D" uid="uid://d3ee7e7clenem" path="res://Assets/Sprites/RandomButton.png" id="7_u3d3j"]
+[ext_resource type="Script" uid="uid://ct3moov5cy65l" path="res://Scripts/Utils/map_selection.gd" id="8_7h5xr"]
+[ext_resource type="Texture2D" uid="uid://ce3g3hjhtrebi" path="res://Assets/Sprites/FundoRandom.png" id="8_idin7"]
+[ext_resource type="Texture2D" uid="uid://c2ii7nyugxrq8" path="res://Assets/Sprites/InfoIcone.png" id="8_u3d3j"]
+[ext_resource type="Script" uid="uid://c3r7h4q5cys7b" path="res://Scripts/Utils/botoesSelection.gd" id="9_6d0h3"]
+[ext_resource type="Texture2D" uid="uid://cwhof2q50scrb" path="res://Assets/Sprites/AlimIcone.png" id="9_idin7"]
+[ext_resource type="Texture2D" uid="uid://bajdhys2sfs86" path="res://Assets/Sprites/MolduraP1.png" id="9_u3d3j"]
+[ext_resource type="Texture2D" uid="uid://d0a6mdpilwqo3" path="res://Assets/Sprites/meioIcone.png" id="10_6d0h3"]
+[ext_resource type="Texture2D" uid="uid://cneat31634rr2" path="res://Assets/Sprites/geoIcone.png" id="11_4fxaf"]
+[ext_resource type="Texture2D" uid="uid://dd8bsepnb4hnd" path="res://Assets/Sprites/IconEmpty(red64).png" id="11_q8s6r"]
+[ext_resource type="Texture2D" uid="uid://drl76dcyxl8fb" path="res://Assets/Sprites/Mapas/PP.jpeg" id="12_eq144"]
+[ext_resource type="Texture2D" uid="uid://c3kvhnyc05gdv" path="res://Assets/Sprites/admIcone.png" id="12_q8s6r"]
+[ext_resource type="Texture2D" uid="uid://b37oabfy5lrx1" path="res://Assets/Sprites/Mapas/Patio.png" id="12_qsqa8"]
+[ext_resource type="Script" uid="uid://c8rj665sxd6mb" path="res://Scripts/Utils/NinePatchHover.gd" id="13_7h5xr"]
+[ext_resource type="Texture2D" uid="uid://cgx4gh2uojpv7" path="res://Assets/Sprites/Mapas/RU.jpg" id="14_7h5xr"]
+[ext_resource type="FontFile" uid="uid://bqb4qisw5f025" path="res://Assets/Fonts/minecraft_font.ttf" id="18_4fxaf"]
+
+[node name="SelectionScreen" type="ColorRect" unique_id=516342070]
+offset_right = 960.0
+offset_bottom = 540.0
+script = ExtResource("1_g2pff")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=2071335949]
+texture_filter = 1
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("1_yw2kv")
+expand_mode = 5
+
+[node name="BarControl" type="TextureRect" parent="." unique_id=901542529]
+layout_mode = 0
+offset_top = 479.0
+offset_right = 960.0
+offset_bottom = 519.0
+texture = ExtResource("2_s0s3l")
+expand_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BarControl" unique_id=1801415373]
+layout_mode = 0
+offset_left = 779.0
+offset_right = 819.0
+offset_bottom = 40.0
+
+[node name="WASD" type="TextureRect" parent="BarControl" unique_id=176080828]
+layout_mode = 0
+offset_left = 70.0
+offset_right = 293.0
+offset_bottom = 50.0
+texture = ExtResource("3_upbep")
+expand_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="BarControl" unique_id=1185674294]
+layout_mode = 0
+offset_left = 397.0
+offset_top = -9.0
+offset_right = 561.64
+offset_bottom = 41.0
+texture = ExtResource("4_yvisi")
+expand_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="BarControl" unique_id=1784027015]
+layout_mode = 0
+offset_left = 741.0
+offset_top = -9.0
+offset_right = 905.64
+offset_bottom = 41.0
+texture = ExtResource("5_wi4oh")
+expand_mode = 3
+
+[node name="Personagem1" type="TextureRect" parent="." unique_id=657572400]
+layout_mode = 0
+offset_left = -120.0
+offset_top = 11.0
+offset_right = 388.0
+offset_bottom = 516.0
+expand_mode = 1
+
+[node name="Personagem2" type="TextureRect" parent="." unique_id=1007931092]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 11.0
+offset_right = 1078.0
+offset_bottom = 516.0
+expand_mode = 1
+flip_h = true
+
+[node name="Nome1" type="Label" parent="." unique_id=942869014]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 406.0
+offset_right = 332.0
+offset_bottom = 463.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("18_4fxaf")
+theme_override_font_sizes/font_size = 37
+horizontal_alignment = 1
+
+[node name="Nome2" type="Label" parent="." unique_id=1829262403]
+layout_mode = 0
+offset_left = 636.0
+offset_top = 406.0
+offset_right = 951.0
+offset_bottom = 463.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("18_4fxaf")
+theme_override_font_sizes/font_size = 37
+horizontal_alignment = 1
+
+[node name="MapSelection" type="Control" parent="." unique_id=130164653]
+anchors_preset = 0
+offset_left = 355.00003
+offset_top = 108.000046
+offset_right = 395.00003
+offset_bottom = 148.00005
+script = ExtResource("8_7h5xr")
+
+[node name="RandomButton" type="TextureButton" parent="MapSelection" unique_id=751975053]
+layout_mode = 0
+offset_left = 74.0
+offset_top = -1.0000305
+offset_right = 574.0
+offset_bottom = 498.99997
+scale = Vector2(0.21, 0.21)
+texture_normal = ExtResource("7_u3d3j")
+texture_focused = ExtResource("8_idin7")
+stretch_mode = 4
+script = ExtResource("9_6d0h3")
+
+[node name="BTNPatio" type="NinePatchRect" parent="MapSelection" unique_id=396872056]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 90.21001
+offset_right = 161.00009
+offset_bottom = 159.21022
+texture = ExtResource("11_q8s6r")
+region_rect = Rect2(3, 3, 58, 57)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+script = ExtResource("13_7h5xr")
+
+[node name="Button" type="TextureButton" parent="MapSelection/BTNPatio" unique_id=734396067]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.9999695
+offset_top = 2.7899475
+offset_right = -2.0001526
+offset_bottom = -2.210266
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("12_qsqa8")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="BTNPP" type="NinePatchRect" parent="MapSelection" unique_id=1377894900]
+layout_mode = 0
+offset_left = 91.99985
+offset_top = 161.99995
+offset_right = 160.99985
+offset_bottom = 230.99995
+texture = ExtResource("11_q8s6r")
+region_rect = Rect2(3, 3, 58, 57)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+script = ExtResource("13_7h5xr")
+
+[node name="Button" type="TextureButton" parent="MapSelection/BTNPP" unique_id=1328477222]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.000122
+offset_top = 2.0
+offset_right = -2.999878
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("12_eq144")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="BTNRU" type="NinePatchRect" parent="MapSelection" unique_id=1408046972]
+layout_mode = 0
+offset_left = 92.125
+offset_top = 233.62
+offset_right = 161.12488
+offset_bottom = 302.61993
+texture = ExtResource("11_q8s6r")
+region_rect = Rect2(3, 3, 58, 57)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+script = ExtResource("13_7h5xr")
+
+[node name="Button" type="TextureButton" parent="MapSelection/BTNRU" unique_id=1920415161]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.8749695
+offset_top = 2.3799438
+offset_right = -3.1249084
+offset_bottom = -1.6199951
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("14_7h5xr")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="CharacterSelection" type="Control" parent="." unique_id=1184891398]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AgroButton" type="TextureButton" parent="CharacterSelection" unique_id=1059883896]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 443.00003
+offset_top = 122.00003
+offset_right = 943.0
+offset_bottom = 622.00006
+scale = Vector2(0.155, 0.155)
+texture_normal = ExtResource("7_qmssh")
+texture_focused = ExtResource("9_u3d3j")
+stretch_mode = 4
+script = ExtResource("9_6d0h3")
+
+[node name="InfoButton" type="TextureButton" parent="CharacterSelection" unique_id=476158155]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 518.0
+offset_top = 122.00003
+offset_right = 1018.0
+offset_bottom = 622.00006
+scale = Vector2(0.155, 0.155)
+texture_normal = ExtResource("8_u3d3j")
+texture_focused = ExtResource("9_u3d3j")
+stretch_mode = 4
+script = ExtResource("9_6d0h3")
+
+[node name="AlimButton" type="TextureButton" parent="CharacterSelection" unique_id=1765905952]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 443.00003
+offset_top = 194.00003
+offset_right = 943.0
+offset_bottom = 694.0
+scale = Vector2(0.155, 0.155)
+texture_normal = ExtResource("9_idin7")
+texture_focused = ExtResource("9_u3d3j")
+stretch_mode = 4
+script = ExtResource("9_6d0h3")
+
+[node name="MeioButton" type="TextureButton" parent="CharacterSelection" unique_id=550664480]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 443.00003
+offset_top = 267.0
+offset_right = 943.0
+offset_bottom = 767.0
+scale = Vector2(0.155, 0.155)
+texture_normal = ExtResource("10_6d0h3")
+texture_focused = ExtResource("9_u3d3j")
+stretch_mode = 4
+script = ExtResource("9_6d0h3")
+
+[node name="GeoButton" type="TextureButton" parent="CharacterSelection" unique_id=213126494]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 443.00003
+offset_top = 338.0
+offset_right = 943.0
+offset_bottom = 838.0
+scale = Vector2(0.155, 0.155)
+texture_normal = ExtResource("11_4fxaf")
+texture_focused = ExtResource("9_u3d3j")
+stretch_mode = 4
+script = ExtResource("9_6d0h3")
+
+[node name="AdmButton" type="TextureButton" parent="CharacterSelection" unique_id=49341750]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 518.0
+offset_top = 267.0
+offset_right = 1018.0
+offset_bottom = 767.0
+scale = Vector2(0.155, 0.155)
+texture_normal = ExtResource("12_q8s6r")
+texture_focused = ExtResource("9_u3d3j")
+stretch_mode = 4
+script = ExtResource("9_6d0h3")
+
+[node name="MKPatio" type="Marker2D" parent="." unique_id=1736001178]
+position = Vector2(373, 198)
+
+[node name="MKPP" type="Marker2D" parent="." unique_id=504174067]
+position = Vector2(373, 271)
+
+[node name="MKRU" type="Marker2D" parent="." unique_id=151920029]
+position = Vector2(373, 342)
+
+[connection signal="focus_entered" from="MapSelection/RandomButton" to="." method="_on_random_button_focus_entered"]
+[connection signal="pressed" from="MapSelection/RandomButton" to="." method="_on_random_button_pressed"]
+[connection signal="focus_entered" from="MapSelection/BTNPatio/Button" to="MapSelection/BTNPatio" method="_on_button_focus_entered"]
+[connection signal="focus_exited" from="MapSelection/BTNPatio/Button" to="MapSelection/BTNPatio" method="_on_button_focus_exited"]
+[connection signal="focus_entered" from="MapSelection/BTNPP/Button" to="MapSelection/BTNPP" method="_on_button_focus_entered"]
+[connection signal="focus_exited" from="MapSelection/BTNPP/Button" to="MapSelection/BTNPP" method="_on_button_focus_exited"]
+[connection signal="focus_entered" from="MapSelection/BTNRU/Button" to="MapSelection/BTNRU" method="_on_button_focus_entered"]
+[connection signal="focus_exited" from="MapSelection/BTNRU/Button" to="MapSelection/BTNRU" method="_on_button_focus_exited"]
+[connection signal="focus_entered" from="CharacterSelection/AgroButton" to="." method="_on_agro_button_focus_entered"]
+[connection signal="pressed" from="CharacterSelection/AgroButton" to="." method="_on_agro_button_pressed"]
+[connection signal="focus_entered" from="CharacterSelection/InfoButton" to="." method="_on_info_button_focus_entered"]
+[connection signal="pressed" from="CharacterSelection/InfoButton" to="." method="_on_info_button_pressed"]
+[connection signal="focus_entered" from="CharacterSelection/AlimButton" to="." method="_on_alim_button_focus_entered"]
+[connection signal="pressed" from="CharacterSelection/AlimButton" to="." method="_on_alim_button_pressed"]
+[connection signal="focus_entered" from="CharacterSelection/MeioButton" to="." method="_on_meio_button_focus_entered"]
+[connection signal="pressed" from="CharacterSelection/MeioButton" to="." method="_on_meio_button_pressed"]
+[connection signal="focus_entered" from="CharacterSelection/GeoButton" to="." method="_on_geo_button_focus_entered"]
+[connection signal="pressed" from="CharacterSelection/GeoButton" to="." method="_on_geo_button_pressed"]
+[connection signal="focus_entered" from="CharacterSelection/AdmButton" to="." method="_on_adm_button_focus_entered"]
+[connection signal="pressed" from="CharacterSelection/AdmButton" to="." method="_on_adm_button_pressed"]

@@ -1,10 +1,11 @@
 # Godot 4+ specific ignores
 .godot/
 .nomedia
+.vscode
 
 # Godot-specific ignores
 .import/
-.import
+*.import
 export.cfg
 export_credentials.cfg
 *.tmp
